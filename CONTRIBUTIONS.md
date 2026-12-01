@@ -29,4 +29,13 @@ Ethan -
       Added command recognition for look, go, take, drop, inventory, use, undo, and quit
       Added support for commands containing room and item names
       Successfully compiled and tested the basic command loop
+      Implemented a custom max-heap priority queue for turn order.
+      Integrated speed-based turn scheduling into the game loop.
+      Connected basic monster encounters to the combat system.
+      Added player win and loss condition checks.
+      Implemented insertion sort for inventory and score output.
+      Implemented a final score calculation and sorted leaderboard.
+      Implemented merge sort for the optional sorting comparison.
+      Compared sorting algorithm execution times using 2,500 items.
+      Tested inventory ordering, score calculations, and both sorting algorithms.
 
