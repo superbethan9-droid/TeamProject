@@ -3,13 +3,12 @@
 #include <string>
 #include <vector>
 #include <algorithm>
-
 #include "DungeonGraph.h"
 #include "inventory.h"
-
 #include "Combat.h"
 #include "MonsterActor.h"
 #include "TurnPriorityQueue.h"
+#include "Sorting.h"
 
 int main()
 {
@@ -269,7 +268,7 @@ int main()
 
         else if (command == "inventory")
         {
-            inventory.displayInventory();
+	    Sorting::showInventory(inventory);
         }
 
         else if (command == "use")
@@ -303,5 +302,20 @@ int main()
         }
       }
     }
+    
+    int defeatedMonsters = 0;
+
+    for (const MonsterActor& actor : monsters) {
+      if (!actor.monster.isAlive()) {
+        ++defeatedMonsters;
+      }
+    }
+
+    Sorting::showFinalScore(
+			    inventory,
+			    player.health,
+			    defeatedMonsters
+    );
+
     return 0;
 }
