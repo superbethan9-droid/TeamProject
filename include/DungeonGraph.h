@@ -1,3 +1,4 @@
+
 #ifndef DUNGEONGRAPH_H
 #define DUNGEONGRAPH_H
 
@@ -17,6 +18,16 @@ public:
 
     std::vector<Room*> getNeighbors(
         const std::string& roomName);
+
+    // Finds the shortest path between two rooms using BFS
+    std::vector<Room*> shortestPath(
+        const std::string& startRoom,
+        const std::string& endRoom);
+
+    // Returns the next room along the shortest path
+    Room* getNextStep(
+        const std::string& startRoom,
+        const std::string& endRoom);
 
 private:
     std::vector<Room> rooms;

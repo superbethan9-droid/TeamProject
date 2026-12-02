@@ -1,4 +1,6 @@
 #include "DungeonGraph.h"
+#include <queue>
+#include <algorithm>
 
 DungeonGraph::DungeonGraph()
 {
@@ -167,4 +169,98 @@ std::vector<Room*> DungeonGraph::getNeighbors(
     }
 
     return neighbors;
+}
+
+
+std::vector<Room*> DungeonGraph::shortestPath(
+    const std::string& startRoom,
+    const std::string& endRoom)
+{
+    std::vector<Room*> path;
+
+    int start = findRoomIndex(startRoom);
+    int destination = findRoomIndex(endRoom);
+
+    // Make sure both rooms exist
+    if (start == -1 || destination == -1)
+    {
+        return path;
+    }
+
+    // Track which rooms have been visited
+    std::vector<bool> visited(rooms.size(), false);
+
+    // Track the parent of each room
+    std::vector<int> parent(rooms.size(), -1);
+
+    // Queue stores the rooms we still need to explore
+    std::queue<int> q;
+
+    // Begin BFS at the starting room
+    visited[start] = true;
+    q.push(start);
+
+    while (!q.empty())
+    {
+        int current = q.front();
+        q.pop();
+
+        // We found the destination
+        if (current == destination)
+        {
+            break;
+        }
+
+        // Explore all neighboring rooms
+        for (int neighbor : adjacencyList[current])
+        {
+            if (!visited[neighbor])
+            {
+                visited[neighbor] = true;
+
+                // Remember where this room came from
+                parent[neighbor] = current;
+
+                q.push(neighbor);
+            }
+        }
+    }
+
+    // No path exists
+    if (!visited[destination])
+    {
+        return path;
+    }
+
+    // Reconstruct the path from destination to start
+    int current = destination;
+
+    while (current != -1)
+    {
+        path.push_back(&rooms[current]);
+        current = parent[current];
+    }
+
+    // Reverse so the path goes start -> destination
+    std::reverse(path.begin(), path.end());
+
+    return path;
+}
+
+
+Room* DungeonGraph::getNextStep(
+    const std::string& startRoom,
+    const std::string& endRoom)
+{
+    std::vector<Room*> path = shortestPath(
+        startRoom, endRoom);
+
+    // No path or already in the destination room
+    if (path.size() < 2)
+    {
+        return nullptr;
+    }
+
+    // Return only the next room, not the entire path
+    return path[1];
 }
