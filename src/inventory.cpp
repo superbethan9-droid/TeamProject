@@ -28,7 +28,8 @@ InventoryHashTable::~InventoryHashTable()
 
 void InventoryHashTable::insert(const std::string& name,
                                 const std::string& desc,
-                                int qty)
+                                int qty,
+                                int value)
 {
     int index = hashFunction(name);
 
@@ -39,6 +40,10 @@ void InventoryHashTable::insert(const std::string& name,
         if (current->name == name)
         {
             current->quantity += qty;
+            if (value > 0)
+            {
+                current->value = value;
+            }
             return;
         }
 
@@ -49,6 +54,7 @@ void InventoryHashTable::insert(const std::string& name,
         name,
         desc,
         qty,
+        value,
         table[index]
     };
 
@@ -129,7 +135,9 @@ void InventoryHashTable::displayInventory()
             std::cout << current->name
                       << " x"
                       << current->quantity
-                      << " - "
+                      << " (Value: "
+                      << current->value
+                      << ") - "
                       << current->description
                       << '\n';
 
@@ -161,4 +169,29 @@ void InventoryHashTable::clear()
 
         table[i] = nullptr;
     }
+}
+
+std::vector<Item> InventoryHashTable::getAllItems() const
+{
+    std::vector<Item> items;
+
+    for (int i = 0; i < TABLE_SIZE; i++)
+    {
+        Item* current = table[i];
+
+        while (current != nullptr)
+        {
+            items.push_back(Item{
+                current->name,
+                current->description,
+                current->quantity,
+                current->value,
+                nullptr
+            });
+
+            current = current->next;
+        }
+    }
+
+    return items;
 }
